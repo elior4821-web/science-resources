@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מעבדת המשאלות של הג'יני</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0e1433;--deep:#080c24;--card:#1a2453;--line:#2f3b78;--ink:#f6efdc;--mute:#aab1d6;--gold:#f5c445;--teal:#3fd6c8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 60% at 50% 0%,#24306b 0%,var(--bg) 55%,var(--deep) 100%) fixed;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px calc(110px + env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+.go{display:block;width:100%;min-height:56px;border:0;border-radius:16px;background:linear-gradient(180deg,#ffd769,var(--gold));color:#1d1503;font-weight:700;font-size:19px;box-shadow:0 6px 24px rgba(245,196,69,.35)}
+.go:active{transform:scale(.98)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes shine{0%,100%{opacity:.3}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- מסך 1: כניסה -->
+<style>
+#join{text-align:center;padding-top:8vh}
+.lamp{font-size:110px;line-height:1;display:inline-block;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(63,214,200,.55))}
+#join h1{font-size:34px;color:var(--gold);margin-top:14px}
+#join p{color:var(--mute);margin:10px 0 28px}
+#join label{display:block;text-align:start;font-weight:500;margin-bottom:8px}
+#name{width:100%;min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:18px;padding:0 16px;margin-bottom:16px}
+#name:focus{outline:none;border-color:var(--teal)}
+.spark{position:fixed;font-size:18px;animation:shine 2.4s ease-in-out infinite;pointer-events:none}
+</style>
+<section id="join" class="wrap">
+  <span class="spark" style="top:12%;right:12%">✨</span><span class="spark" style="top:30%;left:10%;animation-delay:.8s">⭐</span><span class="spark" style="top:8%;left:30%;animation-delay:1.5s">✨</span>
+  <div class="lamp">🧞</div>
+  <h1>מעבדת המשאלות של הג'יני</h1>
+  <p>הג'יני עושה בדיוק מה שכותבים לו. בואו נראה אם תצליחו לגלות מה ביקשו ממנו!</p>
+  <form id="jf">
+    <label for="name">איך קוראים לך?</label>
+    <input id="name" maxlength="20" autocomplete="off" placeholder="השם שלך" required>
+    <button class="go" type="submit">כניסה ✨</button>
+  </form>
+</section>
+
+<!-- מסך 2: בונים משאלה -->
+<style>
+.mission{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;animation:pop .4s ease-out}
+.mission h2{font-size:21px;color:var(--gold);margin:2px 4px 10px}
+#tcv{display:block;width:100%;height:clamp(170px,46vw,240px);border-radius:14px}
+.wish{position:sticky;top:0;z-index:5;margin:14px -16px 0;padding:12px 16px;background:rgba(8,12,36,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.wish small{color:var(--teal);font-weight:500}
+#wtx{font-size:19px;line-height:1.55;margin-top:2px}
+.pw{color:var(--ink)}
+.pt{color:var(--gold);font-weight:700;display:inline-block;animation:pop .35s ease-out}
+.ph{font-style:normal;color:var(--mute);border-bottom:2px dashed var(--line);padding:0 3px;font-size:16px}
+.grp{margin-top:20px}
+.grp h3{margin:0 0 8px;font-size:17px;font-weight:700}
+.grp h3 span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#06231f;font-size:15px;margin-inline-end:8px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.chip{min-height:58px;border-radius:14px;border:2px solid var(--line);background:var(--card);display:flex;align-items:center;gap:10px;padding:8px 12px;text-align:start;font-size:16px;transition:transform .15s,border-color .15s,background .15s}
+.chip i{font-style:normal;font-size:26px}
+.chip[aria-pressed=true]{border-color:var(--gold);background:#3a3313;transform:scale(1.03)}
+.bar{position:fixed;inset-inline:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--deep) 35%)}
+.bar .go{max-width:488px;margin:0 auto}
+</style>
+<section id="build" class="wrap" hidden>
+  <div class="mission">
+    <h2>הג'יני צייר את זה. מה ביקשו ממנו?</h2>
+    <canvas id="tcv" aria-label="הציור של הג'יני"></canvas>
+  </div>
+  <div class="wish"><small>המשאלה שלך לג'יני:</small><div id="wtx"></div></div>
+  <div id="groups"></div>
+  <div class="bar"><button class="go" id="send">שלחו לג'יני ✨</button></div>
+</section>
+
+<!-- מסך 3: נשלח -->
+<style>
+#done{text-align:center;padding-top:12vh}
+#done .lamp{font-size:120px}
+#done h1{font-size:40px;color:var(--gold);margin:16px 0 8px;animation:pop .5s ease-out}
+#done p{font-size:20px;color:var(--ink);margin:0 0 34px}
+.ghost{background:none;border:2px solid var(--line);border-radius:14px;min-height:50px;padding:0 20px;color:var(--mute)}
+</style>
+<section id="done" class="wrap" hidden>
+  <div class="lamp">🧞</div>
+  <h1>נשלח!</h1>
+  <p>עכשיו הסתכלו על המסך 👀</p>
+  <button class="ghost" id="edit">רוצים לשנות משהו? חזרה לעריכה</button>
+</section>
+
+<script src="core.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const sel = {};
+  let me = '';
+  let dev = '';
+  try { dev = localStorage.getItem('genieDev') || ''; } catch (e) {}
+  if (!dev) { dev = Math.random().toString(36).slice(2, 10); try { localStorage.setItem('genieDev', dev); } catch (e) {} }
+  try { $('name').value = localStorage.getItem('genieName') || ''; } catch (e) {}
+
+  const show = id => { ['join', 'build', 'done'].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); };
+
+  $('groups').innerHTML = GENIE.KEYS.map((k, i) =>
+    '<div class="grp"><h3><span>' + (i + 1) + '</span>' + GENIE.G[k].t + '</h3><div class="chips">' +
+    GENIE.G[k].o.map(o => '<button class="chip" data-k="' + k + '" data-v="' + o[0] + '" aria-pressed="false"><i>' + o[1] + '</i>' + o[2] + '</button>').join('') +
+    '</div></div>').join('');
+
+  const paint = () => {
+    $('wtx').innerHTML = GENIE.promptHTML(sel, null, true);
+    document.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', sel[b.dataset.k] === b.dataset.v));
+  };
+
+  $('groups').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    const k = b.dataset.k, v = b.dataset.v;
+    if (sel[k] === v) delete sel[k]; else sel[k] = v;
+    paint();
+  });
+
+  $('jf').addEventListener('submit', e => {
+    e.preventDefault();
+    me = $('name').value.trim().slice(0, 20); if (!me) return;
+    try { localStorage.setItem('genieName', me); } catch (x) {}
+    show('build');
+    GENIE.render($('tcv'), GENIE.TARGET);
+    paint();
+  });
+
+  $('send').addEventListener('click', () => {
+    const b = $('send'); b.disabled = true; b.textContent = 'שולח…';
+    const done = () => { b.disabled = false; b.textContent = 'שלחו לג\'יני ✨'; show('done'); };
+    GENIE.send({ n: me, d: dev, s: GENIE.clean(sel) }).then(done).catch(() => {
+      b.disabled = false; b.textContent = 'לא הצלחתי לשלוח, נסו שוב';
+    });
+  });
+
+  $('edit').addEventListener('click', () => { show('build'); GENIE.render($('tcv'), GENIE.TARGET); });
+
+  new ResizeObserver(() => { if (!$('build').hidden) GENIE.render($('tcv'), GENIE.TARGET); }).observe($('tcv'));
+}
+</script>
+</body>
+</html>

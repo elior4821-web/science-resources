@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הג'יני של ה-AI · מסך המדריך</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0e1433;--deep:#070b22;--card:#1a2453;--line:#2f3b78;--ink:#f6efdc;--mute:#aab1d6;--gold:#f5c445;--teal:#3fd6c8;--ok:#5fe3a1;--bad:#ff7a6b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--ink);font:28px/1.4 Rubik,system-ui,sans-serif}
+h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:1.08;margin:0}
+.stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--k,1));overflow:hidden;
+  background:radial-gradient(2px 2px at 12% 18%,#fff8,transparent),radial-gradient(2px 2px at 82% 12%,#fff9,transparent),radial-gradient(1.5px 1.5px at 66% 30%,#fff7,transparent),radial-gradient(2px 2px at 30% 80%,#fff6,transparent),radial-gradient(1.5px 1.5px at 90% 70%,#fff7,transparent),radial-gradient(110% 80% at 50% 0%,#26326f 0%,var(--bg) 55%,var(--deep) 100%)}
+.slide{position:absolute;inset:0;padding:70px 96px;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.slide.on{opacity:1;visibility:visible}
+.st{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+.st.in{opacity:1;transform:none}
+.kick{color:var(--teal);font-weight:500;font-size:28px;margin-bottom:10px}
+.pw{color:var(--ink)}.pt{color:var(--gold);font-weight:700}
+.ph{font-style:normal;color:var(--mute);border-bottom:3px dashed var(--line);padding:0 4px}
+.pt.ok{color:var(--ok)}.pt.bad,.ph.bad{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px}
+.ph.bad{text-decoration:none;border-color:var(--bad)}
+@keyframes float{50%{transform:translateY(-16px)}}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+@keyframes glow{50%{box-shadow:0 0 60px rgba(245,196,69,.6)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+<!-- 1. כותרת -->
+<style>
+#s1{display:grid;grid-template-columns:1fr 520px;align-items:center;gap:40px}
+#s1 h1{font-size:104px;color:var(--gold)}
+#s1 h1 small{display:block;font-size:60px;color:var(--ink);margin-top:14px}
+#s1 .who{margin-top:40px;font-size:32px;color:var(--mute)}
+#s1 .who b{color:var(--ink);font-weight:500}
+.genie{font-size:340px;line-height:1;text-align:center;animation:float 3.5s ease-in-out infinite;filter:drop-shadow(0 0 70px rgba(63,214,200,.6))}
+</style>
+<section class="slide" id="s1" data-steps="0">
+  <div>
+    <div class="kick">הדרכה לכיתות ה׳–ו׳</div>
+    <h1>הג'יני של ה-AI<small>איך מבקשים נכון?</small></h1>
+    <div class="who">מדריך: <b>אליאור יפרח</b></div>
+  </div>
+  <div class="genie">🧞</div>
+</section>
+
+<!-- 2. חידה -->
+<style>
+#s2{display:grid;grid-template-columns:minmax(0,1fr) 700px;gap:60px;align-items:center}
+#s2 h2{font-size:70px}
+#s2 h2 em{font-style:normal;color:var(--gold)}
+#s2 p{font-size:34px;color:var(--mute);margin:20px 0 0}
+.frame{border-radius:28px;padding:14px;background:linear-gradient(135deg,#f5c445,#b8862a);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.frame canvas{display:block;width:100%;border-radius:18px}
+#c2{height:440px}
+.bubble{margin-top:36px;background:var(--ink);color:#16183a;border-radius:30px;padding:22px 34px;font-size:46px;font-weight:700;display:inline-block;position:relative}
+.bubble::after{content:"";position:absolute;bottom:-22px;inset-inline-start:60px;border:14px solid transparent;border-top-color:var(--ink)}
+.moral{margin-top:40px;font-size:40px;border-inline-start:8px solid var(--teal);padding-inline-start:24px}
+.moral b{color:var(--teal)}
+</style>
+<section class="slide" id="s2" data-steps="2">
+  <div>
+    <div class="kick">חידה</div>
+    <h2>ביקשתי משהו מהג'יני, וזה מה שהוא צייר. <em>מה ביקשתי?</em></h2>
+    <p>כתבו בצ'אט את הניחוש שלכם</p>
+    <div class="bubble st" data-s="1">"צייר לי חיה"</div>
+    <div class="moral st" data-s="2">הג'יני עושה <b>בדיוק</b> מה שכתבנו,<br>לא מה שהתכוונו.</div>
+  </div>
+  <div class="frame"><canvas id="c2" aria-label="ציור מטושטש עם סימן שאלה"></canvas></div>
+</section>
+
+<!-- 3. מה זה פרומט + 5 הקוביות -->
+<style>
+#s3 h2{font-size:64px}
+#s3 h2 em{font-style:normal;color:var(--gold)}
+#s3 .sub{font-size:32px;color:var(--mute);margin:8px 0 22px}
+#s3 .row{display:grid;grid-template-columns:minmax(0,1fr) 640px;gap:50px;align-items:start}
+.blocks{display:grid;gap:14px}
+.blk{display:flex;align-items:center;gap:18px;border:3px solid var(--line);border-radius:20px;padding:10px 20px;background:var(--card);font-size:30px;white-space:nowrap;transition:border-color .4s,background .4s,transform .4s}
+.blk .n{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:700;flex:none;transition:background .4s,color .4s}
+.blk span{line-height:1.2}.blk .q{font-weight:700;width:250px;flex:none}
+.blk .a{color:var(--gold);font-weight:700;opacity:0}
+.blk.lit{border-color:var(--gold);background:#2d2a2a;transform:scale(1.02)}
+.blk.lit .n{background:var(--gold);color:#1d1503}
+.blk.lit .a{opacity:1;animation:pop .4s ease-out}
+#c3{height:400px}
+.line3{margin-top:22px;font-size:34px;background:rgba(8,12,36,.7);border-radius:18px;padding:16px 22px;min-height:118px}
+</style>
+<section class="slide" id="s3" data-steps="5">
+  <h2><em>פרומט</em> = המשאלה שאנחנו כותבים ל-AI</h2>
+  <div class="sub">כמו מתכון: ככל שמוסיפים יותר מרכיבים, הג'יני מבין יותר טוב</div>
+  <div class="row">
+    <div class="blocks" id="blocks"></div>
+    <div>
+      <div class="frame"><canvas id="c3" aria-label="הציור משתנה עם כל קובייה"></canvas></div>
+      <div class="line3" id="l3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. האתגר + ברקוד -->
+<style>
+#s4{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:56px;align-items:start;padding-top:56px}
+#s4 h2{font-size:62px;margin-bottom:24px}
+#s4 h2 em{font-style:normal;color:var(--gold)}
+#c4{height:500px}
+.qrbox{background:#fff;border-radius:28px;padding:16px;text-align:center;color:#0e1433;animation:glow 2.5s ease-in-out infinite}
+.qrbox img{width:300px;display:block;margin:0 auto}
+.qrbox div{font-size:17px;font-weight:500;direction:ltr;margin-top:4px}
+.how{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px;font-size:27px}
+.how li{display:flex;gap:14px;align-items:center}
+.how b{width:40px;height:40px;border-radius:50%;background:var(--teal);color:#06231f;display:grid;place-items:center;flex:none}
+.count{margin-top:14px;font-size:28px;color:var(--mute)}
+.count strong{color:var(--gold);font-size:48px;margin-inline:8px}
+.names{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.names span{background:var(--card);border:2px solid var(--teal);border-radius:999px;padding:4px 18px;font-size:24px;animation:pop .4s ease-out}
+</style>
+<section class="slide" id="s4" data-steps="0">
+  <div>
+    <div class="kick">האתגר שלכם</div>
+    <h2>הג'יני צייר את זה. <em>מה הייתה המשאלה?</em></h2>
+    <div class="frame"><canvas id="c4" aria-label="הציור של הג'יני לאתגר"></canvas></div>
+  </div>
+  <div>
+    <div class="qrbox"><img src="qr.svg" alt="ברקוד לפעילות"><div>elior4821-web.github.io/science-resources/genie</div></div>
+    <ol class="how">
+      <li><b>1</b>סורקים את הברקוד</li>
+      <li><b>2</b>כותבים את השם</li>
+      <li><b>3</b>בונים את המשאלה מ-5 הקוביות</li>
+      <li><b>4</b>לוחצים "שלחו לג'יני"</li>
+    </ol>
+    <div class="count">כבר שלחו:<strong id="cnt">0</strong></div>
+    <div class="names" id="names"></div>
+  </div>
+</section>
+
+<!-- 5. הקיר החי + בדיקה -->
+<style>
+#s5{display:flex;flex-direction:column}
+#s5 .top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:24px}
+#s5 h2{font-size:58px}
+#s5 h2 em{font-style:normal;color:var(--gold)}
+.answer{display:flex;align-items:center;gap:18px;background:rgba(95,227,161,.12);border:3px solid var(--ok);border-radius:20px;padding:10px 18px 10px 10px}
+.answer canvas{width:200px;height:120px;border-radius:12px;flex:none}
+.answer div{font-size:26px;max-width:560px}
+.answer small{display:block;color:var(--ok);font-weight:700;font-size:22px}
+.wall{flex:1;display:grid;gap:20px;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));align-content:start;overflow:hidden}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card.new{animation:pop .5s ease-out}
+.card canvas{display:block;width:100%;height:var(--ch,190px);border-radius:14px}
+.card h3{font-size:30px;color:var(--teal)}
+.card p{margin:0;font-size:var(--fs,22px);line-height:1.45}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);font-size:34px;padding-top:120px}
+.empty span{display:block;font-size:110px;animation:float 3s ease-in-out infinite}
+</style>
+<section class="slide" id="s5" data-steps="1">
+  <div class="top">
+    <div><div class="kick">הקיר החי</div><h2>מה הג'יני צייר <em>לכם?</em></h2></div>
+    <div class="answer st" data-s="1"><canvas id="c5" aria-label="התשובה הנכונה"></canvas><div><small>✓ המשאלה הנכונה</small><span id="ans"></span></div></div>
+  </div>
+  <div class="wall" id="wall"></div>
+</section>
+
+<!-- 6. סיכום -->
+<style>
+#s6{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:50px;align-items:center}
+#s6 h2{font-size:80px;color:var(--gold)}
+#s6 h2 small{display:block;color:var(--ink);font-size:52px;margin-top:10px}
+.recipe{display:flex;flex-wrap:wrap;gap:14px;margin:40px 0}
+.recipe span{background:var(--card);border:3px solid var(--gold);border-radius:18px;padding:10px 24px;font-size:34px;font-weight:700}
+.tip{font-size:34px;border-inline-start:8px solid var(--teal);padding-inline-start:24px}
+.tip b{color:var(--teal)}
+.q{margin-top:40px;font-size:40px;font-weight:700}
+</style>
+<section class="slide" id="s6" data-steps="0">
+  <div>
+    <h2>משאלה מדויקת<small>= תוצאה מדויקת</small></h2>
+    <div class="recipe"><span>מי?</span><span>מה הוא עושה?</span><span>איפה?</span><span>פרט מיוחד</span><span>סגנון</span></div>
+    <div class="tip">לא אהבתם את התוצאה? <b>לא מוותרים, מוסיפים פרטים ומנסים שוב.</b></div>
+    <div class="q">ולסיום: מה אתם הייתם מבקשים מהג'יני? ✨</div>
+  </div>
+  <div class="genie" style="font-size:300px">🧞</div>
+</section>
+
+</div>
+
+<!-- סרגל שליטה (לא חלק מהשקפים) -->
+<style>
+.ctl{position:fixed;left:12px;bottom:12px;display:flex;gap:6px;align-items:center;font-size:15px;opacity:.35;transition:opacity .2s;z-index:9}
+.ctl:hover,.ctl:focus-within{opacity:1}
+.ctl button{min-height:36px;min-width:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:0 10px;cursor:pointer}
+.ctl button:focus-visible{outline:2px solid var(--gold)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--bad);display:inline-block;margin-inline-end:4px}
+.dot.on{background:var(--ok)}
+#pg{color:var(--mute);min-width:44px;text-align:center}
+</style>
+<div class="ctl">
+  <button id="prev" title="אחורה">▶</button><span id="pg"></span><button id="next" title="קדימה">◀</button>
+  <span><i class="dot" id="dot"></i><span id="live">מתחבר…</span></span>
+  <button id="demo" title="מוסיף 3 תשובות לדוגמה, רק על המסך הזה">דוגמה</button>
+  <button id="reset" title="מנקה את הקיר ומתחיל מחדש">קיר חדש</button>
+  <button id="fs" title="מסך מלא">⛶</button>
+</div>
+
+<script src="core.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const slides = [...document.querySelectorAll('.slide')];
+  let cur = 0, step = 0, k = 1;
+  const entries = new Map();
+  const seen = new Set();
+
+  /* ---- scaling ---- */
+  const fit = () => {
+    k = Math.min(innerWidth / 1600, innerHeight / 900);
+    $('stage').style.setProperty('--k', k);
+    drawSlide();
+  };
+
+  /* ---- slide 3: the blocks ---- */
+  $('blocks').innerHTML = GENIE.KEYS.map((key, i) =>
+    '<div class="blk" data-i="' + (i + 1) + '"><span class="n">' + (i + 1) + '</span><span class="q">' + GENIE.G[key].t + '</span><span class="a">' + GENIE.opt(key, GENIE.DEMO[key])[2] + '</span></div>').join('');
+  const demoUpTo = n => { const s = {}; GENIE.KEYS.slice(0, n).forEach(key => s[key] = GENIE.DEMO[key]); return s; };
+
+  /* ---- drawing per slide ---- */
+  function drawSlide() {
+    const id = slides[cur].id;
+    if (id === 's2') GENIE.render($('c2'), {}, k);
+    if (id === 's3') {
+      const s = demoUpTo(step);
+      GENIE.render($('c3'), s, k);
+      $('l3').innerHTML = GENIE.promptHTML(s, null, false);
+      document.querySelectorAll('.blk').forEach(b => b.classList.toggle('lit', +b.dataset.i <= step));
+    }
+    if (id === 's4') GENIE.render($('c4'), GENIE.TARGET, k);
+    if (id === 's5') { renderWall(); if (step >= 1) GENIE.render($('c5'), GENIE.TARGET, k); }
+  }
+
+  function go(n, s) {
+    cur = Math.max(0, Math.min(slides.length - 1, n));
+    step = s || 0;
+    slides.forEach((el, i) => el.classList.toggle('on', i === cur));
+    slides[cur].querySelectorAll('.st').forEach(el => el.classList.toggle('in', +el.dataset.s <= step));
+    $('pg').textContent = (cur + 1) + '/' + slides.length;
+    drawSlide();
+  }
+  const next = () => { const max = +slides[cur].dataset.steps; if (step < max) go(cur, step + 1); else if (cur < slides.length - 1) go(cur + 1, 0); };
+  const prev = () => { if (step > 0) go(cur, step - 1); else if (cur > 0) go(cur - 1, +slides[cur - 1].dataset.steps); };
+
+  addEventListener('keydown', e => {
+    if (['ArrowLeft', ' ', 'Enter', 'PageDown'].includes(e.key)) { e.preventDefault(); next(); }
+    if (['ArrowRight', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+  });
+  $('stage').addEventListener('click', next);
+  $('next').addEventListener('click', next);
+  $('prev').addEventListener('click', prev);
+  $('fs').addEventListener('click', () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} });
+
+  /* ---- live wall ---- */
+  function renderCount() {
+    $('cnt').textContent = entries.size;
+    $('names').innerHTML = [...entries.values()].map(e => '<span>' + GENIE.esc(e.n) + '</span>').join('');
+  }
+  function renderWall() {
+    const list = [...entries.entries()];
+    const w = $('wall');
+    if (!list.length) { w.innerHTML = '<div class="empty"><span>🧞</span>מחכים למשאלות…</div>'; return; }
+    const n = list.length;
+    const cols = n <= 2 ? 2 : n <= 6 ? 3 : 4;
+    const rows = Math.ceil(n / cols);
+    w.style.setProperty('--cols', cols);
+    w.style.setProperty('--ch', (rows === 1 ? 240 : rows === 2 ? 130 : 80) + 'px');
+    w.style.setProperty('--fs', (rows >= 3 ? 17 : 21) + 'px');
+    const check = cur === slides.indexOf($('s5')) && step >= 1;
+    w.innerHTML = list.map(([d, e]) =>
+      '<div class="card' + (seen.has(d) ? '' : ' new') + '"><canvas data-d="' + GENIE.esc(d) + '"></canvas><h3>' + GENIE.esc(e.n) + '</h3><p>' + GENIE.promptHTML(e.s, check, false) + '</p></div>').join('');
+    list.forEach(([d]) => seen.add(d));
+    w.querySelectorAll('canvas').forEach(cv => GENIE.render(cv, entries.get(cv.dataset.d).s, k));
+  }
+  $('ans').innerHTML = GENIE.promptHTML(GENIE.TARGET, null, false);
+
+  function add(msg) {
+    if (!msg || typeof msg.d !== 'string' || typeof msg.n !== 'string') return;
+    entries.set(msg.d.slice(0, 16), { n: msg.n.slice(0, 20), s: GENIE.clean(msg.s) });
+    renderCount();
+    if (slides[cur].id === 's5') renderWall();
+  }
+
+  let since = 0, stop = null;
+  try { const v = +localStorage.getItem('genieSince'); if (v && Date.now() / 1000 - v < 3 * 3600) since = v; } catch (e) {}
+  if (!since) { since = Math.floor(Date.now() / 1000) - 30; try { localStorage.setItem('genieSince', since); } catch (e) {} }
+
+  function connect() {
+    if (stop) stop();
+    stop = GENIE.listen(since, add, ok => { $('dot').classList.toggle('on', ok); $('live').textContent = ok ? 'מחובר' : 'מתחבר…'; });
+  }
+  connect();
+
+  $('reset').addEventListener('click', () => {
+    since = Math.floor(Date.now() / 1000);
+    try { localStorage.setItem('genieSince', since); } catch (e) {}
+    entries.clear(); seen.clear(); renderCount(); drawSlide(); connect();
+  });
+  $('demo').addEventListener('click', () => {
+    add({ d: 'demo1', n: 'נועה (דוגמה)', s: { subj: 'dragon', act: 'ice', place: 'beach', det: 'glasses', style: 'pencil' } });
+    add({ d: 'demo2', n: 'יואב (דוגמה)', s: { subj: 'dragon', act: 'ice', place: 'beach', det: 'crown', style: 'cartoon' } });
+    add({ d: 'demo3', n: 'שירה (דוגמה)', s: { subj: 'cat', act: 'ice', place: 'beach' } });
+  });
+
+  addEventListener('resize', fit);
+  go(0, 0);
+  fit();
+  document.fonts && document.fonts.ready.then(drawSlide);
+}
+</script>
+</body>
+</html>
