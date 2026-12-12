@@ -85,6 +85,32 @@ h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:
   </div>
 </section>
 
+<!-- 2ב. מה זה פרומט: מעורפל מול מדויק -->
+<style>
+#sP h2{font-size:66px}
+#sP h2 em{font-style:normal;color:var(--gold)}
+#sP .def{font-size:36px;margin:14px 0 30px;max-width:1300px}
+#sP .def b{color:var(--teal)}
+#sP .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}
+.ex{border-radius:26px;padding:16px;border:3px solid var(--line);background:var(--card)}
+.ex.good{border-color:var(--ok)}
+.ex .lbl{font-size:24px;font-weight:700;margin-bottom:6px}
+.ex.bad .lbl{color:var(--bad)}.ex.good .lbl{color:var(--ok)}
+.ex .pr{font-size:28px;min-height:84px;line-height:1.35;margin-bottom:12px}
+.ex svg{height:330px}
+#sP .take{margin-top:22px;font-size:34px;text-align:center}
+#sP .take b{color:var(--gold)}
+</style>
+<section class="slide" id="sP" data-steps="3">
+  <h2>אז מה זה <em>פרומט?</em></h2>
+  <div class="def">פרומט הוא <b>ההוראה שכותבים לבינה מלאכותית</b>. היא עושה בדיוק מה שכתוב, אז צריך לכתוב בדיוק מה שרוצים.</div>
+  <div class="pair">
+    <div class="ex bad st" data-s="1"><div class="lbl">✗ מעורפל</div><div class="pr">"צייר לי בית"</div><svg id="cPa" class="paper" aria-label="בית פשוט בקווים"></svg></div>
+    <div class="ex good st" data-s="2"><div class="lbl">✓ מדויק</div><div class="pr" id="pPb"></div><svg id="cPb" class="paper" aria-label="בית על עץ צהוב ביער עם בלונים"></svg></div>
+  </div>
+  <div class="take st" data-s="3">אותו ג'יני, אותו בית. <b>ההבדל היחיד הוא מה שכתבנו.</b></div>
+</section>
+
 <!-- 3. מה זה פרומט + 5 הקוביות -->
 <style>
 #s3 h2{font-size:64px}
@@ -104,7 +130,7 @@ h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:
 .line3{margin-top:20px;font-size:32px;background:rgba(8,12,36,.7);border-radius:18px;padding:14px 22px;min-height:110px}
 </style>
 <section class="slide" id="s3" data-steps="5">
-  <h2><em>פרומט</em> = המשאלה שאנחנו כותבים ל-AI</h2>
+  <h2>איך כותבים <em>פרומט מדויק?</em> 5 קוביות</h2>
   <div class="sub">כמו מתכון: ככל שמוסיפים יותר מרכיבים, הג'יני מבין יותר טוב</div>
   <div class="row">
     <div class="blocks" id="blocks"></div>
@@ -225,11 +251,12 @@ h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:
   <button id="prev" title="אחורה">▶</button><span id="pg"></span><button id="next" title="קדימה">◀</button>
   <span><i class="dot" id="dot"></i><span id="live">מתחבר…</span></span>
   <button id="demo" title="מוסיף תשובות ויצירות לדוגמה, רק על המסך הזה">דוגמה</button>
-  <button id="reset" title="מנקה את הקיר והגלריה ומתחיל מחדש">קיר חדש</button>
+  <button id="unlock" title="פותח או נועל את היצירה החופשית בטלפונים">🔒 יצירה נעולה</button>
+  <button id="reset" title="מנקה את הקיר והגלריה, ונועל את היצירה החופשית">קיר חדש</button>
   <button id="fs" title="מסך מלא">⛶</button>
 </div>
 
-<script src="core.js?v=3"></script>
+<script src="core.js?v=4"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -237,6 +264,8 @@ h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:
   const PHONE = 'https://elior4821-web.github.io/science-resources/genie/';
   const SNAIL = { type: 'animal', subj: 'snail' };
   const MEANT = { type: 'animal', subj: 'dragon', act: 'roast', tint: '#e5484d', style: 'cartoon' };
+  const VAGUE = { type: 'house' };
+  const PRECISE = { type: 'house', subj: 'treehouse', act: 'yellow', place: 'forest', det: 'balloons', style: 'cartoon' };
   let cur = 0, step = 0;
   const entries = { c: new Map(), f: new Map() };
 
@@ -246,23 +275,30 @@ h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:
   $('blocks').innerHTML = GENIE.KEYS.map((key, i) =>
     '<div class="blk" data-i="' + (i + 1) + '"><span class="n">' + (i + 1) + '</span><span class="q">' + GENIE.TYPES.animal.b[key].t + '</span><span class="a">' + GENIE.opt(GENIE.DEMO, key)[2] + '</span></div>').join('');
   const demoUpTo = n => { const s = { type: 'animal' }; GENIE.KEYS.slice(0, n).forEach(k => s[k] = GENIE.DEMO[k]); return s; };
+  $('pPb').innerHTML = GENIE.promptHTML(PRECISE, null, false);
   $('ans').innerHTML = GENIE.promptHTML(GENIE.TARGET, null, false);
 
   /* מה קורה כשנכנסים לשקף או מתקדמים בו */
   function enter(fresh) {
     const id = slides[cur].id;
     if (id === 's2') {
-      if (fresh) GENIE.render($('c2'), SNAIL, { full: true, ms: 3500 });
-      if (step >= 2 && !$('c2b').__done) { $('c2b').__done = true; GENIE.render($('c2b'), MEANT, { full: true, ms: 3500 }); }
+      if (fresh) GENIE.render($('c2'), SNAIL, { full: true, ms: 7000 });
+      if (step >= 2 && !$('c2b').__done) { $('c2b').__done = true; GENIE.render($('c2b'), MEANT, { full: true, ms: 7000 }); }
+    }
+    if (id === 'sP') {
+      if (fresh) { $('cPa').innerHTML = ''; $('cPb').innerHTML = ''; $('cPa').__keys = null; $('cPb').__keys = null; $('cPa').__on = $('cPb').__on = false; }
+      if (step >= 1 && !$('cPa').__on) { $('cPa').__on = true; GENIE.render($('cPa'), VAGUE, { full: true, ms: 5000 }); }
+      if (step >= 2 && !$('cPb').__on) { $('cPb').__on = true; GENIE.render($('cPb'), PRECISE, { full: true, ms: 10000 }); }
     }
     if (id === 's3') {
       const s = demoUpTo(step);
-      GENIE.render($('c3'), s, { full: fresh, ms: step === 5 ? 3000 : 1000 });
+      GENIE.render($('c3'), s, { full: fresh, ms: step === 5 ? 6000 : 2000 });
       $('l3').innerHTML = GENIE.promptHTML(s, null, false);
       document.querySelectorAll('.blk').forEach(b => b.classList.toggle('lit', +b.dataset.i <= step));
     }
     if (id === 's4' && fresh) GENIE.render($('c4'), GENIE.TARGET, { full: true });
-    if (id === 's5') { marks(); if (step >= 1 && !$('c5').__done) { $('c5').__done = true; GENIE.render($('c5'), GENIE.TARGET, { full: true, ms: 2500 }); } }
+    if (id === 's6' && fresh && !opened) setFree(true);
+    if (id === 's5') { marks(); if (step >= 1 && !$('c5').__done) { $('c5').__done = true; GENIE.render($('c5'), GENIE.TARGET, { full: true, ms: 5000 }); } }
   }
 
   function go(n, s) {
@@ -346,7 +382,15 @@ h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:
   }
   connect();
 
+  let opened = false;
+  function setFree(open) {
+    opened = open;
+    $('unlock').textContent = open ? '🔓 יצירה פתוחה' : '🔒 יצירה נעולה';
+    GENIE.send({ ctl: open ? 'open' : 'lock', at: Date.now() }).catch(() => { $('unlock').textContent = '⚠ לא נשלח, נסו שוב'; });
+  }
+  $('unlock').addEventListener('click', () => setFree(!opened));
   $('reset').addEventListener('click', () => {
+    setFree(false);
     since = Math.floor(Date.now() / 1000);
     try { localStorage.setItem('genieSince', since); } catch (e) {}
     clearAll(); connect();

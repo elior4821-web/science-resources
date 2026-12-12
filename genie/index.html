@@ -93,13 +93,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 #done{text-align:center;padding-top:9vh}
 #done h1{font-size:40px;color:var(--gold);margin:16px 0 8px;animation:pop .5s ease-out}
 #done p{font-size:20px;margin:0 0 30px}
-#done .go{margin-bottom:12px}
+#done .go{margin-bottom:12px;animation:pop .5s ease-out}
+.wait{border:2px dashed var(--line);border-radius:16px;padding:14px;color:var(--mute);margin-bottom:14px}
 </style>
 <section id="done" class="wrap" hidden>
   <div class="lamp">🧞</div>
   <h1>נשלח!</h1>
   <p>עכשיו הסתכלו על המסך 👀</p>
-  <button class="go" id="toFree">עכשיו תורכם: צרו משהו משלכם ✨</button>
+  <div class="wait" id="wait">⏳ היצירה החופשית תיפתח כשכולם יסיימו את הדרקון</div>
+  <button class="go" id="toFree" hidden>הג'יני פתח את היצירה! צרו משהו משלכם ✨</button>
   <button class="ghost" id="edit">רוצים לשנות את התשובה? חזרה לעריכה</button>
 </section>
 
@@ -136,7 +138,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <button class="ghost" id="again">ליצור משהו חדש</button>
 </section>
 
-<script src="core.js?v=3"></script>
+<script src="core.js?v=4"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -197,6 +199,15 @@ button{font:inherit;color:inherit;cursor:pointer}
   $('toTypes').addEventListener('click', () => show('types'));
   $('toFree').addEventListener('click', () => show('types'));
   $('edit').addEventListener('click', openChallenge);
+
+  /* היצירה החופשית נפתחת רק כשהמדריך פותח אותה מהמסך שלו */
+  let lastCtl = 0;
+  const setOpen = open => { $('toFree').hidden = !open; $('wait').hidden = open; };
+  setOpen(false);
+  GENIE.listen('2h', msg => {
+    if (!msg || (msg.ctl !== 'open' && msg.ctl !== 'lock') || !(msg.at > lastCtl)) return;
+    lastCtl = msg.at; setOpen(msg.ctl === 'open');
+  }, () => {});
 
   $('send').addEventListener('click', () => {
     const b = $('send');

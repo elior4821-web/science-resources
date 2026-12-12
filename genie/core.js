@@ -239,11 +239,7 @@ var GENIE = (function () {
       '<filter id="wc' + uid + '"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>' +
       '</defs>';
   }
-  var PEN = '<g class="pen" style="opacity:0;pointer-events:none"><g transform="scale(.85)">' +
-    '<path d="M0 0 L6 -16 L44 -54 L54 -44 L16 -6 Z" fill="#f5c445" stroke="#2a2340" stroke-width="2" stroke-linejoin="round"/>' +
-    '<path d="M0 0 L6 -16 L16 -6 Z" fill="#f3dcc0" stroke="#2a2340" stroke-width="2" stroke-linejoin="round"/>' +
-    '<path d="M0 0 L2.6 -6.8 L6.8 -2.6 Z" fill="#2a2340"/>' +
-    '<path d="M44 -54 L54 -44 L60 -50 L50 -60 Z" fill="#ff9ec0" stroke="#2a2340" stroke-width="2" stroke-linejoin="round"/></g></g>';
+  var PEN = '';
   var UID = 0;
   var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -264,7 +260,7 @@ var GENIE = (function () {
     svg.__keys = new Set(ls.map(function (l) { return l.k; }));
     if (o.animate === false || REDUCE) return Promise.resolve();
     var fresh = [].slice.call(svg.querySelectorAll('g[data-k]')).filter(function (g) { return !prev.has(g.dataset.k); });
-    return play(svg, fresh, o.ms || 5000);
+    return play(svg, fresh, o.ms || 10000);
   }
 
   function play(svg, gs, target) {
