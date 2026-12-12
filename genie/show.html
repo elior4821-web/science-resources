@@ -21,8 +21,11 @@ h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:
 .kick{color:var(--teal);font-weight:500;font-size:28px;margin-bottom:10px}
 .pw{color:var(--ink)}.pt{color:var(--gold);font-weight:700}
 .ph{font-style:normal;color:var(--mute);border-bottom:3px dashed var(--line);padding:0 4px}
-.pt.ok{color:var(--ok)}.pt.bad,.ph.bad{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px}
-.ph.bad{text-decoration:none;border-color:var(--bad)}
+.pt.ok{color:var(--ok)}.pt.bad{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px}
+.ph.bad{color:var(--bad);border-color:var(--bad)}
+.frame{border-radius:28px;padding:14px;background:linear-gradient(135deg,#f5c445,#b8862a);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.paper{display:block;width:100%;border-radius:18px;background:#f7f4ec}
+.genie{font-size:340px;line-height:1;text-align:center;animation:float 3.5s ease-in-out infinite;filter:drop-shadow(0 0 70px rgba(63,214,200,.6))}
 @keyframes float{50%{transform:translateY(-16px)}}
 @keyframes pop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
 @keyframes glow{50%{box-shadow:0 0 60px rgba(245,196,69,.6)}}
@@ -39,7 +42,6 @@ h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:
 #s1 h1 small{display:block;font-size:60px;color:var(--ink);margin-top:14px}
 #s1 .who{margin-top:40px;font-size:32px;color:var(--mute)}
 #s1 .who b{color:var(--ink);font-weight:500}
-.genie{font-size:340px;line-height:1;text-align:center;animation:float 3.5s ease-in-out infinite;filter:drop-shadow(0 0 70px rgba(63,214,200,.6))}
 </style>
 <section class="slide" id="s1" data-steps="0">
   <div>
@@ -52,27 +54,35 @@ h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:
 
 <!-- 2. חידה -->
 <style>
-#s2{display:grid;grid-template-columns:minmax(0,1fr) 700px;gap:60px;align-items:center}
-#s2 h2{font-size:70px}
+#s2{display:grid;grid-template-columns:minmax(0,1fr) 720px;gap:56px;align-items:center}
+#s2 h2{font-size:66px}
 #s2 h2 em{font-style:normal;color:var(--gold)}
-#s2 p{font-size:34px;color:var(--mute);margin:20px 0 0}
-.frame{border-radius:28px;padding:14px;background:linear-gradient(135deg,#f5c445,#b8862a);box-shadow:0 20px 60px rgba(0,0,0,.45)}
-.frame canvas{display:block;width:100%;border-radius:18px}
-#c2{height:440px}
-.bubble{margin-top:36px;background:var(--ink);color:#16183a;border-radius:30px;padding:22px 34px;font-size:46px;font-weight:700;display:inline-block;position:relative}
+#s2 p{font-size:32px;color:var(--mute);margin:18px 0 0}
+#s2 .pic{position:relative}
+#c2{height:430px}
+.bubble{margin-top:30px;background:var(--ink);color:#16183a;border-radius:30px;padding:18px 32px;font-size:44px;font-weight:700;display:inline-block;position:relative}
 .bubble::after{content:"";position:absolute;bottom:-22px;inset-inline-start:60px;border:14px solid transparent;border-top-color:var(--ink)}
-.moral{margin-top:40px;font-size:40px;border-inline-start:8px solid var(--teal);padding-inline-start:24px}
+.moral{margin-top:30px;font-size:38px;border-inline-start:8px solid var(--teal);padding-inline-start:24px}
 .moral b{color:var(--teal)}
+.think{position:absolute;top:-46px;left:-40px;width:360px;background:#fff;color:#16183a;border-radius:44px;padding:14px 14px 10px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.think::before,.think::after{content:"";position:absolute;background:#fff;border-radius:50%;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.think::before{width:30px;height:30px;bottom:-18px;right:-26px}
+.think::after{width:16px;height:16px;bottom:-34px;right:-48px}
+.think svg{height:190px;border-radius:30px}
+.think div{font-size:23px;font-weight:700;text-align:center;margin-top:6px;line-height:1.2}
 </style>
-<section class="slide" id="s2" data-steps="2">
+<section class="slide" id="s2" data-steps="3">
   <div>
     <div class="kick">חידה</div>
     <h2>ביקשתי משהו מהג'יני, וזה מה שהוא צייר. <em>מה ביקשתי?</em></h2>
     <p>כתבו בצ'אט את הניחוש שלכם</p>
     <div class="bubble st" data-s="1">"צייר לי חיה"</div>
-    <div class="moral st" data-s="2">הג'יני עושה <b>בדיוק</b> מה שכתבנו,<br>לא מה שהתכוונו.</div>
+    <div class="moral st" data-s="3">הג'יני עושה <b>בדיוק</b> מה שכתבנו,<br>לא מה שהתכוונו.</div>
   </div>
-  <div class="frame"><canvas id="c2" aria-label="ציור מטושטש עם סימן שאלה"></canvas></div>
+  <div class="pic">
+    <div class="frame"><svg id="c2" class="paper" aria-label="ציור של שבלול"></svg></div>
+    <div class="think st" data-s="2"><svg id="c2b" class="paper" aria-label="דרקון אדום צולה מרשמלו"></svg><div>התכוונתי לדרקון אדום<br>שצולה מרשמלו!</div></div>
+  </div>
 </section>
 
 <!-- 3. מה זה פרומט + 5 הקוביות -->
@@ -80,17 +90,18 @@ h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:
 #s3 h2{font-size:64px}
 #s3 h2 em{font-style:normal;color:var(--gold)}
 #s3 .sub{font-size:32px;color:var(--mute);margin:8px 0 22px}
-#s3 .row{display:grid;grid-template-columns:minmax(0,1fr) 640px;gap:50px;align-items:start}
+#s3 .row{display:grid;grid-template-columns:minmax(0,1fr) 660px;gap:50px;align-items:start}
 .blocks{display:grid;gap:14px}
 .blk{display:flex;align-items:center;gap:18px;border:3px solid var(--line);border-radius:20px;padding:10px 20px;background:var(--card);font-size:30px;white-space:nowrap;transition:border-color .4s,background .4s,transform .4s}
+.blk span{line-height:1.2}
 .blk .n{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:700;flex:none;transition:background .4s,color .4s}
-.blk span{line-height:1.2}.blk .q{font-weight:700;width:250px;flex:none}
+.blk .q{font-weight:700;width:250px;flex:none}
 .blk .a{color:var(--gold);font-weight:700;opacity:0}
 .blk.lit{border-color:var(--gold);background:#2d2a2a;transform:scale(1.02)}
 .blk.lit .n{background:var(--gold);color:#1d1503}
 .blk.lit .a{opacity:1;animation:pop .4s ease-out}
 #c3{height:400px}
-.line3{margin-top:22px;font-size:34px;background:rgba(8,12,36,.7);border-radius:18px;padding:16px 22px;min-height:118px}
+.line3{margin-top:20px;font-size:32px;background:rgba(8,12,36,.7);border-radius:18px;padding:14px 22px;min-height:110px}
 </style>
 <section class="slide" id="s3" data-steps="5">
   <h2><em>פרומט</em> = המשאלה שאנחנו כותבים ל-AI</h2>
@@ -98,7 +109,7 @@ h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:
   <div class="row">
     <div class="blocks" id="blocks"></div>
     <div>
-      <div class="frame"><canvas id="c3" aria-label="הציור משתנה עם כל קובייה"></canvas></div>
+      <div class="frame"><svg id="c3" class="paper" aria-label="הציור מצטייר עם כל קובייה"></svg></div>
       <div class="line3" id="l3"></div>
     </div>
   </div>
@@ -111,24 +122,27 @@ h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:
 #s4 h2 em{font-style:normal;color:var(--gold)}
 #c4{height:500px}
 .qrbox{background:#fff;border-radius:28px;padding:16px;text-align:center;color:#0e1433;animation:glow 2.5s ease-in-out infinite}
-.qrbox img{width:300px;display:block;margin:0 auto}
+.qrbox img{width:280px;display:block;margin:0 auto}
 .qrbox div{font-size:17px;font-weight:500;direction:ltr;margin-top:4px}
-.how{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px;font-size:27px}
+.copy{margin-top:12px;width:100%;min-height:52px;border-radius:16px;border:2px solid var(--teal);background:rgba(63,214,200,.12);color:var(--ink);font:inherit;font-size:24px;font-weight:500;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--gold)}
+.how{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px;font-size:26px}
 .how li{display:flex;gap:14px;align-items:center}
-.how b{width:40px;height:40px;border-radius:50%;background:var(--teal);color:#06231f;display:grid;place-items:center;flex:none}
-.count{margin-top:14px;font-size:28px;color:var(--mute)}
-.count strong{color:var(--gold);font-size:48px;margin-inline:8px}
-.names{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.names span{background:var(--card);border:2px solid var(--teal);border-radius:999px;padding:4px 18px;font-size:24px;animation:pop .4s ease-out}
+.how b{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#06231f;display:grid;place-items:center;flex:none}
+.count{margin-top:12px;font-size:28px;color:var(--mute)}
+.count strong{color:var(--gold);font-size:46px;margin-inline:8px}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.names span{background:var(--card);border:2px solid var(--teal);border-radius:999px;padding:2px 16px;font-size:22px;animation:pop .4s ease-out}
 </style>
 <section class="slide" id="s4" data-steps="0">
   <div>
     <div class="kick">האתגר שלכם</div>
     <h2>הג'יני צייר את זה. <em>מה הייתה המשאלה?</em></h2>
-    <div class="frame"><canvas id="c4" aria-label="הציור של הג'יני לאתגר"></canvas></div>
+    <div class="frame"><svg id="c4" class="paper" aria-label="הציור של הג'יני לאתגר"></svg></div>
   </div>
   <div>
     <div class="qrbox"><img src="qr.svg" alt="ברקוד לפעילות"><div>elior4821-web.github.io/science-resources/genie</div></div>
+    <button class="copy" id="copy">📋 העתקת הקישור לצ'אט</button>
     <ol class="how">
       <li><b>1</b>סורקים את הברקוד</li>
       <li><b>2</b>כותבים את השם</li>
@@ -140,45 +154,52 @@ h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:
   </div>
 </section>
 
-<!-- 5. הקיר החי + בדיקה -->
+<!-- 5. הקיר החי + בדיקה; 6. גלריה -->
 <style>
-#s5{display:flex;flex-direction:column}
-#s5 .top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:24px}
-#s5 h2{font-size:58px}
-#s5 h2 em{font-style:normal;color:var(--gold)}
+.wallslide{display:flex;flex-direction:column}
+.wallslide .top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:24px}
+.wallslide h2{font-size:58px}
+.wallslide h2 em{font-style:normal;color:var(--gold)}
 .answer{display:flex;align-items:center;gap:18px;background:rgba(95,227,161,.12);border:3px solid var(--ok);border-radius:20px;padding:10px 18px 10px 10px}
-.answer canvas{width:200px;height:120px;border-radius:12px;flex:none}
+.answer svg{width:200px;height:125px;border-radius:12px;flex:none;display:block;background:#f7f4ec}
 .answer div{font-size:26px;max-width:560px}
 .answer small{display:block;color:var(--ok);font-weight:700;font-size:22px}
 .wall{flex:1;display:grid;gap:20px;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));align-content:start;overflow:hidden}
-.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:10px}
-.card.new{animation:pop .5s ease-out}
-.card canvas{display:block;width:100%;height:var(--ch,190px);border-radius:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:8px;animation:pop .5s ease-out}
+.card svg{display:block;width:100%;height:var(--ch,190px);border-radius:14px;background:#f7f4ec}
 .card h3{font-size:30px;color:var(--teal)}
 .card p{margin:0;font-size:var(--fs,22px);line-height:1.45}
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);font-size:34px;padding-top:120px}
 .empty span{display:block;font-size:110px;animation:float 3s ease-in-out infinite}
+.hint{font-size:26px;color:var(--mute)}
 </style>
-<section class="slide" id="s5" data-steps="1">
+<section class="slide wallslide" id="s5" data-steps="1">
   <div class="top">
     <div><div class="kick">הקיר החי</div><h2>מה הג'יני צייר <em>לכם?</em></h2></div>
-    <div class="answer st" data-s="1"><canvas id="c5" aria-label="התשובה הנכונה"></canvas><div><small>✓ המשאלה הנכונה</small><span id="ans"></span></div></div>
+    <div class="answer st" data-s="1"><svg id="c5" aria-label="התשובה הנכונה" preserveAspectRatio="xMidYMid slice"></svg><div><small>✓ המשאלה הנכונה</small><span id="ans"></span></div></div>
   </div>
-  <div class="wall" id="wall"></div>
+  <div class="wall" id="wallC"></div>
+</section>
+<section class="slide wallslide" id="s6" data-steps="0">
+  <div class="top">
+    <div><div class="kick">היצירות שלכם</div><h2>הגלריה <em>של הג'יני</em></h2></div>
+    <div class="hint">רוצים להוסיף? בטלפון: "שתפו על הלוח 📌"</div>
+  </div>
+  <div class="wall" id="wallF"></div>
 </section>
 
-<!-- 6. סיכום -->
+<!-- 7. סיכום -->
 <style>
-#s6{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:50px;align-items:center}
-#s6 h2{font-size:80px;color:var(--gold)}
-#s6 h2 small{display:block;color:var(--ink);font-size:52px;margin-top:10px}
+#s7{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:50px;align-items:center}
+#s7 h2{font-size:80px;color:var(--gold)}
+#s7 h2 small{display:block;color:var(--ink);font-size:52px;margin-top:10px}
 .recipe{display:flex;flex-wrap:wrap;gap:14px;margin:40px 0}
 .recipe span{background:var(--card);border:3px solid var(--gold);border-radius:18px;padding:10px 24px;font-size:34px;font-weight:700}
 .tip{font-size:34px;border-inline-start:8px solid var(--teal);padding-inline-start:24px}
 .tip b{color:var(--teal)}
 .q{margin-top:40px;font-size:40px;font-weight:700}
 </style>
-<section class="slide" id="s6" data-steps="0">
+<section class="slide" id="s7" data-steps="0">
   <div>
     <h2>משאלה מדויקת<small>= תוצאה מדויקת</small></h2>
     <div class="recipe"><span>מי?</span><span>מה הוא עושה?</span><span>איפה?</span><span>פרט מיוחד</span><span>סגנון</span></div>
@@ -203,8 +224,8 @@ h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:
 <div class="ctl">
   <button id="prev" title="אחורה">▶</button><span id="pg"></span><button id="next" title="קדימה">◀</button>
   <span><i class="dot" id="dot"></i><span id="live">מתחבר…</span></span>
-  <button id="demo" title="מוסיף 3 תשובות לדוגמה, רק על המסך הזה">דוגמה</button>
-  <button id="reset" title="מנקה את הקיר ומתחיל מחדש">קיר חדש</button>
+  <button id="demo" title="מוסיף תשובות ויצירות לדוגמה, רק על המסך הזה">דוגמה</button>
+  <button id="reset" title="מנקה את הקיר והגלריה ומתחיל מחדש">קיר חדש</button>
   <button id="fs" title="מסך מלא">⛶</button>
 </div>
 
@@ -213,43 +234,45 @@ h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:
 {
   const $ = id => document.getElementById(id);
   const slides = [...document.querySelectorAll('.slide')];
-  let cur = 0, step = 0, k = 1;
-  const entries = new Map();
-  const seen = new Set();
+  const PHONE = 'https://elior4821-web.github.io/science-resources/genie/';
+  const SNAIL = { type: 'animal', subj: 'snail' };
+  const MEANT = { type: 'animal', subj: 'dragon', act: 'roast', tint: '#e5484d', style: 'cartoon' };
+  let cur = 0, step = 0;
+  const entries = { c: new Map(), f: new Map() };
 
-  /* ---- scaling ---- */
-  const fit = () => {
-    k = Math.min(innerWidth / 1600, innerHeight / 900);
-    $('stage').style.setProperty('--k', k);
-    drawSlide();
-  };
+  const fit = () => $('stage').style.setProperty('--k', Math.min(innerWidth / 1600, innerHeight / 900));
 
-  /* ---- slide 3: the blocks ---- */
+  /* שקף 3: הקוביות */
   $('blocks').innerHTML = GENIE.KEYS.map((key, i) =>
-    '<div class="blk" data-i="' + (i + 1) + '"><span class="n">' + (i + 1) + '</span><span class="q">' + GENIE.G[key].t + '</span><span class="a">' + GENIE.opt(key, GENIE.DEMO[key])[2] + '</span></div>').join('');
-  const demoUpTo = n => { const s = {}; GENIE.KEYS.slice(0, n).forEach(key => s[key] = GENIE.DEMO[key]); return s; };
+    '<div class="blk" data-i="' + (i + 1) + '"><span class="n">' + (i + 1) + '</span><span class="q">' + GENIE.TYPES.animal.b[key].t + '</span><span class="a">' + GENIE.opt(GENIE.DEMO, key)[2] + '</span></div>').join('');
+  const demoUpTo = n => { const s = { type: 'animal' }; GENIE.KEYS.slice(0, n).forEach(k => s[k] = GENIE.DEMO[k]); return s; };
+  $('ans').innerHTML = GENIE.promptHTML(GENIE.TARGET, null, false);
 
-  /* ---- drawing per slide ---- */
-  function drawSlide() {
+  /* מה קורה כשנכנסים לשקף או מתקדמים בו */
+  function enter(fresh) {
     const id = slides[cur].id;
-    if (id === 's2') GENIE.render($('c2'), {}, k);
+    if (id === 's2') {
+      if (fresh) GENIE.render($('c2'), SNAIL, { full: true, ms: 3500 });
+      if (step >= 2 && !$('c2b').__done) { $('c2b').__done = true; GENIE.render($('c2b'), MEANT, { full: true, ms: 3500 }); }
+    }
     if (id === 's3') {
       const s = demoUpTo(step);
-      GENIE.render($('c3'), s, k);
+      GENIE.render($('c3'), s, { full: fresh, ms: step === 5 ? 3000 : 1000 });
       $('l3').innerHTML = GENIE.promptHTML(s, null, false);
       document.querySelectorAll('.blk').forEach(b => b.classList.toggle('lit', +b.dataset.i <= step));
     }
-    if (id === 's4') GENIE.render($('c4'), GENIE.TARGET, k);
-    if (id === 's5') { renderWall(); if (step >= 1) GENIE.render($('c5'), GENIE.TARGET, k); }
+    if (id === 's4' && fresh) GENIE.render($('c4'), GENIE.TARGET, { full: true });
+    if (id === 's5') { marks(); if (step >= 1 && !$('c5').__done) { $('c5').__done = true; GENIE.render($('c5'), GENIE.TARGET, { full: true, ms: 2500 }); } }
   }
 
   function go(n, s) {
+    const fresh = n !== cur || s === 0;
     cur = Math.max(0, Math.min(slides.length - 1, n));
     step = s || 0;
     slides.forEach((el, i) => el.classList.toggle('on', i === cur));
     slides[cur].querySelectorAll('.st').forEach(el => el.classList.toggle('in', +el.dataset.s <= step));
     $('pg').textContent = (cur + 1) + '/' + slides.length;
-    drawSlide();
+    enter(fresh);
   }
   const next = () => { const max = +slides[cur].dataset.steps; if (step < max) go(cur, step + 1); else if (cur < slides.length - 1) go(cur + 1, 0); };
   const prev = () => { if (step > 0) go(cur, step - 1); else if (cur > 0) go(cur - 1, +slides[cur - 1].dataset.steps); };
@@ -258,45 +281,65 @@ h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:
     if (['ArrowLeft', ' ', 'Enter', 'PageDown'].includes(e.key)) { e.preventDefault(); next(); }
     if (['ArrowRight', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
   });
-  $('stage').addEventListener('click', next);
+  $('stage').addEventListener('click', e => { if (!e.target.closest('button')) next(); });
   $('next').addEventListener('click', next);
   $('prev').addEventListener('click', prev);
   $('fs').addEventListener('click', () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} });
+  $('copy').addEventListener('click', () => {
+    const b = $('copy'), done = t => { b.textContent = t; setTimeout(() => b.textContent = '📋 העתקת הקישור לצ\'אט', 2500); };
+    try { navigator.clipboard.writeText(PHONE).then(() => done('✓ הועתק! הדביקו בצ\'אט של הזום'), () => done(PHONE)); } catch (e) { done(PHONE); }
+  });
 
-  /* ---- live wall ---- */
-  function renderCount() {
-    $('cnt').textContent = entries.size;
-    $('names').innerHTML = [...entries.values()].map(e => '<span>' + GENIE.esc(e.n) + '</span>').join('');
+  /* קיר וגלריה: כל כרטיס נבנה פעם אחת, וחדשים מצטיירים כשהם מגיעים */
+  function layout(wall, n) {
+    const cols = n <= 2 ? 2 : n <= 6 ? 3 : 4, rows = Math.ceil(n / cols);
+    wall.style.setProperty('--cols', cols);
+    wall.style.setProperty('--ch', (rows === 1 ? 260 : rows === 2 ? 130 : 78) + 'px');
+    wall.style.setProperty('--fs', (rows >= 3 ? 17 : 21) + 'px');
   }
-  function renderWall() {
-    const list = [...entries.entries()];
-    const w = $('wall');
-    if (!list.length) { w.innerHTML = '<div class="empty"><span>🧞</span>מחכים למשאלות…</div>'; return; }
-    const n = list.length;
-    const cols = n <= 2 ? 2 : n <= 6 ? 3 : 4;
-    const rows = Math.ceil(n / cols);
-    w.style.setProperty('--cols', cols);
-    w.style.setProperty('--ch', (rows === 1 ? 240 : rows === 2 ? 130 : 80) + 'px');
-    w.style.setProperty('--fs', (rows >= 3 ? 17 : 21) + 'px');
-    const check = cur === slides.indexOf($('s5')) && step >= 1;
-    w.innerHTML = list.map(([d, e]) =>
-      '<div class="card' + (seen.has(d) ? '' : ' new') + '"><canvas data-d="' + GENIE.esc(d) + '"></canvas><h3>' + GENIE.esc(e.n) + '</h3><p>' + GENIE.promptHTML(e.s, check, false) + '</p></div>').join('');
-    list.forEach(([d]) => seen.add(d));
-    w.querySelectorAll('canvas').forEach(cv => GENIE.render(cv, entries.get(cv.dataset.d).s, k));
+  function empty(wall, txt) { if (!wall.querySelector('.card')) wall.innerHTML = '<div class="empty"><span>🧞</span>' + txt + '</div>'; }
+  function upsert(m, d, e) {
+    const wall = $(m === 'c' ? 'wallC' : 'wallF');
+    const em = wall.querySelector('.empty'); if (em) em.remove();
+    let card = wall.querySelector('[data-d="' + CSS.escape(d) + '"]');
+    if (!card) {
+      card = document.createElement('div'); card.className = 'card'; card.dataset.d = d;
+      card.innerHTML = '<svg preserveAspectRatio="xMidYMid slice"></svg><h3></h3><p></p>';
+      wall.appendChild(card);
+    }
+    card.querySelector('h3').textContent = e.n;
+    layout(wall, wall.querySelectorAll('.card').length);
+    card.querySelector('p').innerHTML = GENIE.promptHTML(e.s, m === 'c' && checking(), false);
+    GENIE.render(card.querySelector('svg'), e.s, { full: true });
   }
-  $('ans').innerHTML = GENIE.promptHTML(GENIE.TARGET, null, false);
-
+  const checking = () => slides[cur].id === 's5' && step >= 1;
+  function marks() {
+    $('wallC').querySelectorAll('.card').forEach(c => { const e = entries.c.get(c.dataset.d); if (e) c.querySelector('p').innerHTML = GENIE.promptHTML(e.s, checking(), false); });
+  }
+  function counter() {
+    $('cnt').textContent = entries.c.size;
+    $('names').innerHTML = [...entries.c.values()].map(e => '<span>' + GENIE.esc(e.n) + '</span>').join('');
+  }
   function add(msg) {
     if (!msg || typeof msg.d !== 'string' || typeof msg.n !== 'string') return;
-    entries.set(msg.d.slice(0, 16), { n: msg.n.slice(0, 20), s: GENIE.clean(msg.s) });
-    renderCount();
-    if (slides[cur].id === 's5') renderWall();
+    const m = msg.m === 'f' ? 'f' : 'c', d = msg.d.slice(0, 16), e = { n: msg.n.slice(0, 20), s: GENIE.clean(msg.s) };
+    const old = entries[m].get(d);
+    if (old && JSON.stringify(old) === JSON.stringify(e)) return;
+    entries[m].set(d, e);
+    if (m === 'c') counter();
+    upsert(m, d, e);
   }
+  function clearAll() {
+    entries.c.clear(); entries.f.clear(); counter();
+    $('wallC').innerHTML = ''; $('wallF').innerHTML = '';
+    empty($('wallC'), 'מחכים למשאלות…'); empty($('wallF'), 'מחכים ליצירות…');
+  }
+  clearAll();
 
+  /* לייב */
   let since = 0, stop = null;
   try { const v = +localStorage.getItem('genieSince'); if (v && Date.now() / 1000 - v < 3 * 3600) since = v; } catch (e) {}
   if (!since) { since = Math.floor(Date.now() / 1000) - 30; try { localStorage.setItem('genieSince', since); } catch (e) {} }
-
   function connect() {
     if (stop) stop();
     stop = GENIE.listen(since, add, ok => { $('dot').classList.toggle('on', ok); $('live').textContent = ok ? 'מחובר' : 'מתחבר…'; });
@@ -306,18 +349,20 @@ h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:
   $('reset').addEventListener('click', () => {
     since = Math.floor(Date.now() / 1000);
     try { localStorage.setItem('genieSince', since); } catch (e) {}
-    entries.clear(); seen.clear(); renderCount(); drawSlide(); connect();
+    clearAll(); connect();
   });
   $('demo').addEventListener('click', () => {
-    add({ d: 'demo1', n: 'נועה (דוגמה)', s: { subj: 'dragon', act: 'ice', place: 'beach', det: 'glasses', style: 'pencil' } });
-    add({ d: 'demo2', n: 'יואב (דוגמה)', s: { subj: 'dragon', act: 'ice', place: 'beach', det: 'crown', style: 'cartoon' } });
-    add({ d: 'demo3', n: 'שירה (דוגמה)', s: { subj: 'cat', act: 'ice', place: 'beach' } });
+    add({ d: 'demo1', m: 'c', n: 'נועה (דוגמה)', s: { type: 'animal', subj: 'dragon', act: 'ice', place: 'beach', det: 'glasses', style: 'pencil' } });
+    add({ d: 'demo2', m: 'c', n: 'יואב (דוגמה)', s: { type: 'animal', subj: 'dragon', act: 'ice', place: 'beach', det: 'crown', style: 'cartoon' } });
+    add({ d: 'demo3', m: 'c', n: 'שירה (דוגמה)', s: { type: 'animal', subj: 'cat', act: 'ice', place: 'beach' } });
+    add({ d: 'demo1', m: 'f', n: 'נועה (דוגמה)', s: { type: 'vehicle', subj: 'rocket', act: 'red', place: 'space', det: 'stars', style: 'cartoon' } });
+    add({ d: 'demo2', m: 'f', n: 'יואב (דוגמה)', s: { type: 'house', subj: 'castle', act: 'purple', place: 'forest', det: 'balloons', style: 'water' } });
+    add({ d: 'demo3', m: 'f', n: 'שירה (דוגמה)', s: { type: 'robot', subj: 'roundbot', act: 'guitar', place: 'city', det: 'hat', style: 'pixel' } });
   });
 
   addEventListener('resize', fit);
-  go(0, 0);
   fit();
-  document.fonts && document.fonts.ready.then(drawSlide);
+  go(0, 0);
 }
 </script>
 </body>

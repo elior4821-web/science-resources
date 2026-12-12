@@ -17,6 +17,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
 .go{display:block;width:100%;min-height:56px;border:0;border-radius:16px;background:linear-gradient(180deg,#ffd769,var(--gold));color:#1d1503;font-weight:700;font-size:19px;box-shadow:0 6px 24px rgba(245,196,69,.35)}
 .go:active{transform:scale(.98)}
+.go:disabled{opacity:.75}
+.ghost{background:none;border:2px solid var(--line);border-radius:14px;min-height:50px;padding:0 20px;color:var(--mute);width:100%}
+.lamp{font-size:110px;line-height:1;display:inline-block;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(63,214,200,.55))}
+.paper{display:block;width:100%;aspect-ratio:16/10;border-radius:14px;background:#f7f4ec}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes float{50%{transform:translateY(-10px)}}
 @keyframes shine{0%,100%{opacity:.3}50%{opacity:1}}
@@ -25,10 +29,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 </head>
 <body>
 
-<!-- מסך 1: כניסה -->
+<!-- כניסה -->
 <style>
 #join{text-align:center;padding-top:8vh}
-.lamp{font-size:110px;line-height:1;display:inline-block;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(63,214,200,.55))}
 #join h1{font-size:34px;color:var(--gold);margin-top:14px}
 #join p{color:var(--mute);margin:10px 0 28px}
 #join label{display:block;text-align:start;font-weight:500;margin-bottom:8px}
@@ -48,14 +51,13 @@ button{font:inherit;color:inherit;cursor:pointer}
   </form>
 </section>
 
-<!-- מסך 2: בונים משאלה -->
+<!-- בונים משאלה (משותף לאתגר וליצירה החופשית) -->
 <style>
 .mission{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;animation:pop .4s ease-out}
 .mission h2{font-size:21px;color:var(--gold);margin:2px 4px 10px}
-#tcv{display:block;width:100%;height:clamp(170px,46vw,240px);border-radius:14px}
 .wish{position:sticky;top:0;z-index:5;margin:14px -16px 0;padding:12px 16px;background:rgba(8,12,36,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .wish small{color:var(--teal);font-weight:500}
-#wtx{font-size:19px;line-height:1.55;margin-top:2px}
+.wtx{font-size:19px;line-height:1.55;margin-top:2px}
 .pw{color:var(--ink)}
 .pt{color:var(--gold);font-weight:700;display:inline-block;animation:pop .35s ease-out}
 .ph{font-style:normal;color:var(--mute);border-bottom:2px dashed var(--line);padding:0 3px;font-size:16px}
@@ -68,55 +70,99 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chip[aria-pressed=true]{border-color:var(--gold);background:#3a3313;transform:scale(1.03)}
 .bar{position:fixed;inset-inline:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--deep) 35%)}
 .bar .go{max-width:488px;margin:0 auto}
+.free-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.free-head h2{font-size:24px;color:var(--gold)}
+.back{background:none;border:0;color:var(--teal);font-weight:500;min-height:44px;padding:0 4px}
 </style>
 <section id="build" class="wrap" hidden>
-  <div class="mission">
+  <div id="chHead" class="mission">
     <h2>הג'יני צייר את זה. מה ביקשו ממנו?</h2>
-    <canvas id="tcv" aria-label="הציור של הג'יני"></canvas>
+    <svg id="tsv" class="paper" aria-label="הציור של הג'יני"></svg>
   </div>
-  <div class="wish"><small>המשאלה שלך לג'יני:</small><div id="wtx"></div></div>
+  <div id="frHead" class="free-head" hidden>
+    <h2 id="frTitle">יוצרים</h2>
+    <button class="back" id="toTypes">→ סוג אחר</button>
+  </div>
+  <div class="wish"><small>המשאלה שלך לג'יני:</small><div class="wtx" id="wtx"></div></div>
   <div id="groups"></div>
   <div class="bar"><button class="go" id="send">שלחו לג'יני ✨</button></div>
 </section>
 
-<!-- מסך 3: נשלח -->
+<!-- נשלח (אתגר) -->
 <style>
-#done{text-align:center;padding-top:12vh}
-#done .lamp{font-size:120px}
+#done{text-align:center;padding-top:9vh}
 #done h1{font-size:40px;color:var(--gold);margin:16px 0 8px;animation:pop .5s ease-out}
-#done p{font-size:20px;color:var(--ink);margin:0 0 34px}
-.ghost{background:none;border:2px solid var(--line);border-radius:14px;min-height:50px;padding:0 20px;color:var(--mute)}
+#done p{font-size:20px;margin:0 0 30px}
+#done .go{margin-bottom:12px}
 </style>
 <section id="done" class="wrap" hidden>
   <div class="lamp">🧞</div>
   <h1>נשלח!</h1>
   <p>עכשיו הסתכלו על המסך 👀</p>
-  <button class="ghost" id="edit">רוצים לשנות משהו? חזרה לעריכה</button>
+  <button class="go" id="toFree">עכשיו תורכם: צרו משהו משלכם ✨</button>
+  <button class="ghost" id="edit">רוצים לשנות את התשובה? חזרה לעריכה</button>
+</section>
+
+<!-- בוחרים סוג -->
+<style>
+#types h1{font-size:30px;color:var(--gold);text-align:center;margin:6px 0 6px}
+#types p{text-align:center;color:var(--mute);margin:0 0 22px}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.type{aspect-ratio:1;border-radius:22px;border:2px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:22px;font-weight:700;animation:pop .4s ease-out both}
+.type i{font-style:normal;font-size:60px;line-height:1}
+.type:active{border-color:var(--gold)}
+</style>
+<section id="types" class="wrap" hidden>
+  <h1>מה תרצו ליצור?</h1>
+  <p>בוחרים סוג, בונים משאלה, והג'יני מצייר</p>
+  <div class="tgrid" id="tgrid"></div>
+</section>
+
+<!-- התוצאה של היצירה החופשית -->
+<style>
+#result h2{font-size:24px;color:var(--gold);text-align:center;margin:4px 0 12px}
+#rsv{box-shadow:0 0 0 6px #f5c445,0 14px 40px rgba(0,0,0,.5);border-radius:14px;margin:6px 0 16px}
+#rtx{font-size:18px;margin:0 0 20px;text-align:center}
+#result .go,#result .ghost{margin-bottom:10px}
+#shared{text-align:center;color:var(--teal);font-weight:500;margin:0 0 10px;animation:pop .4s ease-out}
+</style>
+<section id="result" class="wrap" hidden>
+  <h2 id="rstat">הג'יני מצייר…</h2>
+  <svg id="rsv" class="paper" aria-label="היצירה שלך"></svg>
+  <p id="rtx"></p>
+  <p id="shared" hidden>היצירה שלך על הלוח! ✓</p>
+  <button class="go" id="share">שתפו על הלוח 📌</button>
+  <button class="ghost" id="tweak">לשנות משהו במשאלה</button>
+  <button class="ghost" id="again">ליצור משהו חדש</button>
 </section>
 
 <script src="core.js"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
-  const sel = {};
-  let me = '';
-  let dev = '';
+  const T = GENIE.TYPES;
+  let mode = 'c';
+  let sel = { type: 'animal' };
+  let chSel = { type: 'animal' };
+  let me = '', dev = '';
   try { dev = localStorage.getItem('genieDev') || ''; } catch (e) {}
   if (!dev) { dev = Math.random().toString(36).slice(2, 10); try { localStorage.setItem('genieDev', dev); } catch (e) {} }
   try { $('name').value = localStorage.getItem('genieName') || ''; } catch (e) {}
 
-  const show = id => { ['join', 'build', 'done'].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); };
+  const show = id => { ['join', 'build', 'done', 'types', 'result'].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); };
 
-  $('groups').innerHTML = GENIE.KEYS.map((k, i) =>
-    '<div class="grp"><h3><span>' + (i + 1) + '</span>' + GENIE.G[k].t + '</h3><div class="chips">' +
-    GENIE.G[k].o.map(o => '<button class="chip" data-k="' + k + '" data-v="' + o[0] + '" aria-pressed="false"><i>' + o[1] + '</i>' + o[2] + '</button>').join('') +
-    '</div></div>').join('');
-
-  const paint = () => {
+  function groups() {
+    const b = T[sel.type].b;
+    $('groups').innerHTML = GENIE.KEYS.map((k, i) =>
+      '<div class="grp"><h3><span>' + (i + 1) + '</span>' + b[k].t + '</h3><div class="chips">' +
+      b[k].o.map(o => '<button class="chip" data-k="' + k + '" data-v="' + o[0] + '" aria-pressed="false"><i>' + o[1] + '</i>' + o[2] + '</button>').join('') +
+      '</div></div>').join('');
+    paint();
+  }
+  function paint() {
     $('wtx').innerHTML = GENIE.promptHTML(sel, null, true);
     document.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', sel[b.dataset.k] === b.dataset.v));
-  };
-
+  }
   $('groups').addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b) return;
     const k = b.dataset.k, v = b.dataset.v;
@@ -124,26 +170,59 @@ button{font:inherit;color:inherit;cursor:pointer}
     paint();
   });
 
+  function openChallenge() {
+    mode = 'c'; sel = chSel;
+    $('chHead').hidden = false; $('frHead').hidden = true;
+    $('send').textContent = 'שלחו לג\'יני ✨';
+    groups(); show('build');
+    GENIE.render($('tsv'), GENIE.TARGET, { full: true });
+  }
+  function openFree(type) {
+    mode = 'f'; sel = { type };
+    $('chHead').hidden = true; $('frHead').hidden = false;
+    $('frTitle').textContent = T[type].e + ' יוצרים ' + T[type].t;
+    $('send').textContent = 'צייר! ✨';
+    groups(); show('build');
+  }
+
   $('jf').addEventListener('submit', e => {
     e.preventDefault();
     me = $('name').value.trim().slice(0, 20); if (!me) return;
     try { localStorage.setItem('genieName', me); } catch (x) {}
-    show('build');
-    GENIE.render($('tcv'), GENIE.TARGET);
-    paint();
+    openChallenge();
   });
+
+  $('tgrid').innerHTML = Object.keys(T).map((k, i) => '<button class="type" data-t="' + k + '" style="animation-delay:' + (i * 80) + 'ms"><i>' + T[k].e + '</i>' + T[k].t + '</button>').join('');
+  $('tgrid').addEventListener('click', e => { const b = e.target.closest('.type'); if (b) openFree(b.dataset.t); });
+  $('toTypes').addEventListener('click', () => show('types'));
+  $('toFree').addEventListener('click', () => show('types'));
+  $('edit').addEventListener('click', openChallenge);
 
   $('send').addEventListener('click', () => {
-    const b = $('send'); b.disabled = true; b.textContent = 'שולח…';
-    const done = () => { b.disabled = false; b.textContent = 'שלחו לג\'יני ✨'; show('done'); };
-    GENIE.send({ n: me, d: dev, s: GENIE.clean(sel) }).then(done).catch(() => {
-      b.disabled = false; b.textContent = 'לא הצלחתי לשלוח, נסו שוב';
-    });
+    const b = $('send');
+    if (mode === 'f') { drawResult(); return; }
+    b.disabled = true; b.textContent = 'שולח…';
+    GENIE.send({ n: me, d: dev, m: 'c', s: GENIE.clean(chSel) }).then(() => {
+      b.disabled = false; b.textContent = 'שלחו לג\'יני ✨'; show('done');
+    }).catch(() => { b.disabled = false; b.textContent = 'לא הצלחתי לשלוח, נסו שוב'; });
   });
 
-  $('edit').addEventListener('click', () => { show('build'); GENIE.render($('tcv'), GENIE.TARGET); });
-
-  new ResizeObserver(() => { if (!$('build').hidden) GENIE.render($('tcv'), GENIE.TARGET); }).observe($('tcv'));
+  function drawResult() {
+    show('result');
+    $('rtx').textContent = GENIE.promptText(sel);
+    $('rstat').textContent = 'הג\'יני מצייר…';
+    $('shared').hidden = true;
+    const sh = $('share'); sh.disabled = false; sh.textContent = 'שתפו על הלוח 📌';
+    GENIE.render($('rsv'), sel, { full: true }).then(() => { $('rstat').textContent = 'הנה היצירה שלך! ✨'; });
+  }
+  $('share').addEventListener('click', () => {
+    const b = $('share'); b.disabled = true; b.textContent = 'משתף…';
+    GENIE.send({ n: me, d: dev, m: 'f', s: GENIE.clean(sel) }).then(() => {
+      b.textContent = 'שותף ✓'; $('shared').hidden = false;
+    }).catch(() => { b.disabled = false; b.textContent = 'לא הצלחתי לשתף, נסו שוב'; });
+  });
+  $('tweak').addEventListener('click', () => { const t = sel; openFree(t.type); sel = t; paint(); });
+  $('again').addEventListener('click', () => show('types'));
 }
 </script>
 </body>
